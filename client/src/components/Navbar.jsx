@@ -131,13 +131,13 @@ const Navbar = () => {
 
   return (
     <>
-      <header className="sticky top-0 z-30 flex h-16 w-full items-center justify-between border-b border-slate-200 bg-white/95 px-4 shadow-sm backdrop-blur md:px-6">
+      <header className="sticky top-0 z-30 flex h-16 w-full items-center justify-between border-b border-white/[0.07] bg-slate-950/70 px-3 backdrop-blur-2xl md:px-5">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-600 text-white shadow-md shadow-brand-500/20">
+          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-400/10 text-sky-300 ring-1 ring-sky-400/15 shadow-lg shadow-sky-500/10">
             <ShieldAlert className="h-6 w-6" />
           </div>
           <div>
-            <h1 className="text-lg font-bold leading-none text-slate-900 tracking-tight">
+            <h1 className="text-base font-bold leading-none text-white tracking-tight">
               ReliefPortal
             </h1>
             <span className="text-xs font-medium text-slate-500">
@@ -148,7 +148,7 @@ const Navbar = () => {
 
         <div className="flex items-center gap-3">
           {/* System Status */}
-          <div className="hidden items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700 sm:flex">
+          <div className="hidden items-center gap-2 rounded-full border border-emerald-400/15 bg-emerald-400/[0.05] px-3 py-1 text-[10px] font-semibold text-emerald-300 sm:flex">
             <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
             Socket.IO Room Active ({user?.role})
           </div>
@@ -159,7 +159,7 @@ const Navbar = () => {
               type="button"
               onClick={() => setIsDropdownOpen(!isDropdownOpen)}
               aria-label="Notifications"
-              className="relative rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-700 transition-colors"
+              className="relative rounded-xl p-2 text-slate-500 hover:bg-white/[0.05] hover:text-white transition-all"
             >
               <Bell className="h-5 w-5" />
               {unreadCount > 0 && (
@@ -171,12 +171,12 @@ const Navbar = () => {
 
             {/* Notification Dropdown Panel */}
             {isDropdownOpen && (
-              <div className="absolute right-0 mt-2 w-80 sm:w-96 rounded-xl border border-slate-200 bg-white shadow-2xl z-50 overflow-hidden">
-                <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3 bg-slate-50">
+              <div className="absolute right-0 mt-3 w-80 sm:w-96 rounded-2xl border border-white/[0.1] bg-slate-900/95 shadow-2xl shadow-black/50 z-50 overflow-hidden backdrop-blur-2xl">
+                <div className="flex items-center justify-between border-b border-white/[0.07] px-4 py-3 bg-white/[0.025]">
                   <div className="flex items-center gap-2">
                     <span className="font-bold text-slate-900 text-sm">Notifications</span>
                     {unreadCount > 0 && (
-                      <span className="rounded-full bg-red-100 px-2 py-0.5 text-[10px] font-bold text-red-700">
+                      <span className="rounded-full bg-rose-500/10 px-2 py-0.5 text-[10px] font-bold text-rose-300">
                         {unreadCount} new
                       </span>
                     )}
@@ -193,7 +193,7 @@ const Navbar = () => {
                   )}
                 </div>
 
-                <div className="max-h-80 overflow-y-auto divide-y divide-slate-100">
+                <div className="max-h-80 overflow-y-auto divide-y divide-white/[0.06]">
                   {notifications.length === 0 ? (
                     <div className="p-6 text-center text-xs text-slate-400">No notifications</div>
                   ) : (
@@ -202,7 +202,7 @@ const Navbar = () => {
                         key={n._id}
                         onClick={() => !n.read && handleMarkRead(n._id)}
                         className={`flex items-start gap-3 p-3.5 transition-colors cursor-pointer ${
-                          n.read ? 'bg-white text-slate-600' : 'bg-brand-50/40 text-slate-900 font-medium'
+                          n.read ? 'bg-transparent text-slate-400' : 'bg-sky-400/[0.045] text-slate-900 font-medium'
                         }`}
                       >
                         {getNotifIcon(n.type)}
@@ -224,7 +224,7 @@ const Navbar = () => {
           {user && (
             <div className="flex items-center gap-3 border-l border-slate-200 pl-3">
               <div className="flex items-center gap-2">
-                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-100 text-brand-700 font-bold border border-brand-200">
+                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-sky-400/10 text-sky-300 font-bold border border-sky-400/15">
                   {user.name ? user.name.charAt(0).toUpperCase() : <User className="h-4 w-4" />}
                 </div>
                 <div className="hidden text-left sm:block">
@@ -236,7 +236,7 @@ const Navbar = () => {
               <button
                 onClick={logout}
                 title="Sign Out"
-                className="rounded-lg p-2 text-slate-400 hover:bg-red-50 hover:text-red-600 transition-colors"
+                className="rounded-lg p-2 text-slate-400 hover:bg-rose-500/10 hover:text-rose-300 transition-colors"
               >
                 <LogOut className="h-4 w-4" />
               </button>
@@ -247,7 +247,7 @@ const Navbar = () => {
 
       {/* Realtime Floating Toast Banner */}
       {toastNotif && (
-        <div className="fixed top-20 right-4 z-50 flex max-w-sm items-start gap-3 rounded-xl border border-brand-200 bg-slate-900 text-white p-4 shadow-2xl animate-bounce">
+        <div className="fixed top-20 right-4 z-50 flex max-w-sm items-start gap-3 rounded-2xl border border-sky-400/20 bg-slate-900/95 text-white p-4 shadow-2xl shadow-black/50 backdrop-blur-2xl animate-[slideIn_.35s_ease-out]">
           {getNotifIcon(toastNotif.type)}
           <div className="flex-1">
             <span className="text-xs font-bold uppercase tracking-wider text-brand-400 block">

@@ -3,8 +3,73 @@
 @tailwind utilities;
 
 @layer base {
-  body {
-    @apply bg-slate-50 text-slate-900 antialiased min-h-screen selection:bg-brand-500 selection:text-white;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  :root {
+    color-scheme: dark;
+    --glass-bg: rgba(15, 23, 42, 0.58);
+    --glass-strong: rgba(15, 23, 42, 0.78);
+    --glass-border: rgba(148, 163, 184, 0.14);
+    --glass-border-strong: rgba(56, 189, 248, 0.22);
+    --text-main: #e5eefb;
+    --text-muted: #94a3b8;
   }
+  * { scrollbar-width: thin; scrollbar-color: rgba(100,116,139,.35) transparent; }
+  html { background: #020617; }
+  body {
+    @apply min-h-screen antialiased;
+    margin: 0;
+    color: var(--text-main);
+    background:
+      radial-gradient(circle at 12% 8%, rgba(14,165,233,.13), transparent 28%),
+      radial-gradient(circle at 88% 18%, rgba(99,102,241,.12), transparent 30%),
+      radial-gradient(circle at 52% 92%, rgba(20,184,166,.07), transparent 32%),
+      #020617;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1; opacity: .32;
+    background-image: linear-gradient(rgba(148,163,184,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,.045) 1px, transparent 1px);
+    background-size: 42px 42px;
+    mask-image: linear-gradient(to bottom, black, transparent 88%);
+  }
+  ::selection { background: rgba(56,189,248,.35); color: white; }
+}
+
+@layer components {
+  .glass-panel { @apply border bg-slate-900/55 backdrop-blur-2xl; border-color: var(--glass-border); box-shadow: 0 18px 60px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.035); }
+  .glass-panel-hover { transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+  .glass-panel-hover:hover { transform: translateY(-2px); border-color: var(--glass-border-strong); box-shadow: 0 22px 70px rgba(0,0,0,.26), 0 0 30px rgba(14,165,233,.06); }
+}
+
+/* Existing Tailwind utility classes are intentionally restyled globally so existing pages keep their behavior while sharing one visual language. */
+.bg-slate-50 { background-color: #020617 !important; }
+.bg-white { background-color: rgba(15,23,42,.62) !important; }
+.bg-white\/95 { background-color: rgba(2,6,23,.78) !important; }
+.bg-slate-100 { background-color: rgba(15,23,42,.5) !important; }
+.border-slate-200, .border-slate-100, .border-slate-300 { border-color: rgba(148,163,184,.12) !important; }
+.text-slate-900, .text-slate-800 { color: #e5eefb !important; }
+.text-slate-700, .text-slate-600 { color: #cbd5e1 !important; }
+.text-slate-500, .text-slate-400 { color: #94a3b8 !important; }
+.hover\:bg-slate-50:hover, .hover\:bg-slate-100:hover { background-color: rgba(255,255,255,.055) !important; }
+.bg-slate-50\/40 { background-color: rgba(56,189,248,.055) !important; }
+.shadow-sm { box-shadow: 0 12px 40px rgba(0,0,0,.13), inset 0 1px 0 rgba(255,255,255,.025) !important; }
+
+/* Glass cards across existing pages */
+.rounded-xl.border, .rounded-2xl.border, .rounded-lg.border {
+  background: linear-gradient(145deg, rgba(15,23,42,.70), rgba(15,23,42,.46)) !important;
+  border-color: rgba(148,163,184,.12) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.rounded-xl.border:hover, .rounded-2xl.border:hover { border-color: rgba(56,189,248,.18) !important; }
+input, textarea, select {
+  background: rgba(2,6,23,.48) !important;
+  color: #e5eefb !important;
+  border-color: rgba(148,163,184,.16) !important;
+}
+input::placeholder, textarea::placeholder { color: #64748b !important; }
+button { -webkit-tap-highlight-color: transparent; }
+
+@media (max-width: 768px) {
+  .rounded-xl.border, .rounded-2xl.border { backdrop-filter: blur(14px); }
 }
